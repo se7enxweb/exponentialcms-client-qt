@@ -1,0 +1,99 @@
+QT += network
+
+HEADERS += \
+# Models
+    $${PWD}/ExpAuthor.h \
+    $${PWD}/ExpBinaryFile.h \
+    $${PWD}/ExpContent.h \
+    $${PWD}/ExpContentBase.h \
+    $${PWD}/ExpContentClass.h \
+    $${PWD}/ExpContentClassField.h \
+    $${PWD}/ExpContentClassList.h \
+    $${PWD}/ExpContentPage.h \
+    $${PWD}/ExpContentReference.h \
+    $${PWD}/ExpCountry.h \
+    $${PWD}/ExpCurrencyPrice.h \
+    $${PWD}/ExpEnhancedLink.h \
+    $${PWD}/ExpEnumValue.h \
+    $${PWD}/ExpGeoLocation.h \
+    $${PWD}/ExpImage.h \
+    $${PWD}/ExpImageFocalPoint.h \
+    $${PWD}/ExpImageVariation.h \
+    $${PWD}/ExpLink.h \
+    $${PWD}/ExpLocation.h \
+    $${PWD}/ExpMatrix.h \
+    $${PWD}/ExpMetadata.h \
+    $${PWD}/ExpOption.h \
+    $${PWD}/ExpOptionGroup.h \
+    $${PWD}/ExpOptionList.h \
+    $${PWD}/ExpPageLinks.h \
+    $${PWD}/ExpPrice.h \
+    $${PWD}/ExpProblem.h \
+    $${PWD}/ExpRange.h \
+    $${PWD}/ExpRating.h \
+    $${PWD}/ExpRichText.h \
+    $${PWD}/ExpRichTextLink.h \
+    $${PWD}/ExpSelectionOption.h \
+    $${PWD}/ExpVersion.h \
+    $${PWD}/ExpVersion_graphql.h \
+    $${PWD}/ExpVersion_openapi.h \
+# APIs
+    $${PWD}/ExpClassesApi.h \
+    $${PWD}/ExpContentApi.h \
+    $${PWD}/ExpContractApi.h \
+# Others
+    $${PWD}/ExpHelpers.h \
+    $${PWD}/ExpHttpRequest.h \
+    $${PWD}/ExpObject.h \
+    $${PWD}/ExpEnum.h \
+    $${PWD}/ExpHttpFileElement.h \
+    $${PWD}/ExpServerConfiguration.h \
+    $${PWD}/ExpServerVariable.h \
+    $${PWD}/ExpOauth.h
+
+SOURCES += \
+# Models
+    $${PWD}/ExpAuthor.cpp \
+    $${PWD}/ExpBinaryFile.cpp \
+    $${PWD}/ExpContent.cpp \
+    $${PWD}/ExpContentBase.cpp \
+    $${PWD}/ExpContentClass.cpp \
+    $${PWD}/ExpContentClassField.cpp \
+    $${PWD}/ExpContentClassList.cpp \
+    $${PWD}/ExpContentPage.cpp \
+    $${PWD}/ExpContentReference.cpp \
+    $${PWD}/ExpCountry.cpp \
+    $${PWD}/ExpCurrencyPrice.cpp \
+    $${PWD}/ExpEnhancedLink.cpp \
+    $${PWD}/ExpEnumValue.cpp \
+    $${PWD}/ExpGeoLocation.cpp \
+    $${PWD}/ExpImage.cpp \
+    $${PWD}/ExpImageFocalPoint.cpp \
+    $${PWD}/ExpImageVariation.cpp \
+    $${PWD}/ExpLink.cpp \
+    $${PWD}/ExpLocation.cpp \
+    $${PWD}/ExpMatrix.cpp \
+    $${PWD}/ExpMetadata.cpp \
+    $${PWD}/ExpOption.cpp \
+    $${PWD}/ExpOptionGroup.cpp \
+    $${PWD}/ExpOptionList.cpp \
+    $${PWD}/ExpPageLinks.cpp \
+    $${PWD}/ExpPrice.cpp \
+    $${PWD}/ExpProblem.cpp \
+    $${PWD}/ExpRange.cpp \
+    $${PWD}/ExpRating.cpp \
+    $${PWD}/ExpRichText.cpp \
+    $${PWD}/ExpRichTextLink.cpp \
+    $${PWD}/ExpSelectionOption.cpp \
+    $${PWD}/ExpVersion.cpp \
+    $${PWD}/ExpVersion_graphql.cpp \
+    $${PWD}/ExpVersion_openapi.cpp \
+# APIs
+    $${PWD}/ExpClassesApi.cpp \
+    $${PWD}/ExpContentApi.cpp \
+    $${PWD}/ExpContractApi.cpp \
+# Others
+    $${PWD}/ExpHelpers.cpp \
+    $${PWD}/ExpHttpRequest.cpp \
+    $${PWD}/ExpHttpFileElement.cpp \
+    $${PWD}/ExpOauth.cpp
