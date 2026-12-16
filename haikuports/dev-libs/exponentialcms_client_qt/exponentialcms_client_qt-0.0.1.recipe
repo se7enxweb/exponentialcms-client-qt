@@ -1,0 +1,89 @@
+SUMMARY="Qt client of the Exponential CMS content REST API"
+DESCRIPTION="The C++/Qt client of the content REST API (/api/content/v1) of \
+Exponential, the open source content management system: a Qt 6 library \
+(Core, Network) with a class per value type and an API class per group of \
+operations, for Qt applications on Haiku.
+
+It is generated from the kernel's headless contract (OpenAPI 3.1) with \
+OpenAPI Generator, so its types and operations are those every installation \
+serves. The native Haiku client (on the Network Kit, without Qt) is \
+exponentialcms_client."
+HOMEPAGE="https://github.com/se7enxweb/exponentialcms-client-qt"
+COPYRIGHT="2026 7x (se7enx.com)
+	Exponential Foundation and 7x"
+LICENSE="MIT
+	GNU LGPL v2.1
+	GNU GPL v2"
+REVISION="1"
+SOURCE_URI="https://github.com/se7enxweb/exponentialcms-client-qt/archive/v$portVersion.tar.gz"
+CHECKSUM_SHA256="a8524ded1b2bad60c8a8c055780fed40d565cdc12aec0dbaa637a6991e507b7a"
+SOURCE_DIR="exponentialcms-client-qt-$portVersion"
+
+ARCHITECTURES="all !x86_gcc2"
+SECONDARY_ARCHITECTURES="x86"
+
+PROVIDES="
+	exponentialcms_client_qt$secondaryArchSuffix = $portVersion
+	lib:libExponentialClient$secondaryArchSuffix = $portVersion
+	"
+REQUIRES="
+	haiku$secondaryArchSuffix
+	lib:libQt6Core$secondaryArchSuffix
+	lib:libQt6Gui$secondaryArchSuffix
+	lib:libQt6Network$secondaryArchSuffix
+	"
+
+PROVIDES_devel="
+	exponentialcms_client_qt${secondaryArchSuffix}_devel = $portVersion
+	devel:libExponentialClient$secondaryArchSuffix = $portVersion
+	"
+REQUIRES_devel="
+	exponentialcms_client_qt$secondaryArchSuffix == $portVersion base
+	devel:libQt6Core$secondaryArchSuffix
+	devel:libQt6Gui$secondaryArchSuffix
+	devel:libQt6Network$secondaryArchSuffix
+	"
+
+BUILD_REQUIRES="
+	haiku${secondaryArchSuffix}_devel
+	devel:libQt6Core$secondaryArchSuffix
+	devel:libQt6Gui$secondaryArchSuffix
+	devel:libQt6Network$secondaryArchSuffix
+	"
+BUILD_PREREQUIRES="
+	cmd:cmake
+	cmd:g++$secondaryArchSuffix
+	cmd:ld$secondaryArchSuffix
+	cmd:ninja
+	cmd:sed
+	"
+
+defineDebugInfoPackage exponentialcms_client_qt$secondaryArchSuffix \
+	"$libDir"/libExponentialClient.so
+
+BUILD()
+{
+	cmake -B build -S client -G Ninja \
+		$cmakeDirArgs \
+		-DCMAKE_BUILD_TYPE=RelWithDebInfo \
+		-DBUILD_SHARED_LIBS=ON
+	cmake --build build $jobArgs
+}
+
+INSTALL()
+{
+	cmake --install build
+
+	# client/CMakeLists.txt (as OpenAPI Generator writes it) does not install the headers; they go where its
+	# exported target expects them.
+	mkdir -p "$includeDir"/ExponentialClient
+	cp client/*.h "$includeDir"/ExponentialClient/
+
+	# The library has no SONAME version: keep it in lib, link to it from develop/lib.
+	mkdir -p "$developLibDir"
+	symlinkRelative -s "$libDir"/libExponentialClient.so "$developLibDir"
+
+	packageEntries devel \
+		"$developDir" \
+		"$libDir"/cmake
+}

@@ -38,3 +38,52 @@ jobs:
           if [ "${{ matrix.qt }}" = qt6 ]; then sudo apt-get install -y -q qt6-base-dev cmake g++; else sudo apt-get install -y -q qtbase5-dev cmake g++; fi
       - run: cmake -S client -B build -DCMAKE_BUILD_TYPE=Release
       - run: cmake --build build -j 4
+
+  # The client cross-compiled for Haiku R1/beta5 x86_64 against Qt 6 from HaikuPorts, as the HaikuPorts recipe in
+  # haikuports/ builds it (a shared library). Haiku's cross-compiler image is the toolchain; the HaikuPorts Qt packages
+  # are extracted into its sysroot, and a Linux Qt of the same version provides moc (QT_HOST_PATH). No runtime tests.
+  haiku:
+    name: Haiku x86_64 (cross-compiled, Qt 6 from HaikuPorts)
+    runs-on: ubuntu-latest
+    container: ghcr.io/haiku/cross-compiler:x86_64-r1beta5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Qt 6 and its development files from HaikuPorts into the sysroot
+        run: scripts/haiku-sysroot.sh qt6_base qt6_base_devel mesa mesa_devel vulkan_loader vulkan_loader_devel harfbuzz harfbuzz_devel
+      - name: The same Qt version for Linux, for moc (QT_HOST_PATH)
+        run: |
+          version=$(ls /system/lib/cmake/Qt6/Qt6ConfigVersionImpl.cmake >/dev/null && sed -n 's/^set(PACKAGE_VERSION "\(.*\)")/\1/p' /system/lib/cmake/Qt6/Qt6ConfigVersionImpl.cmake)
+          echo "Qt $version"
+          apt-get update -q && apt-get install -y -q --no-install-recommends python3-pip
+          pip install --break-system-packages -q aqtinstall==3.3.0
+          aqt install-qt linux desktop "$version" linux_gcc_64 -O /opt/qt
+          echo "QT_HOST_PATH=$(ls -d /opt/qt/$version/gcc_64)" >> "$GITHUB_ENV"
+      - name: Configure
+        run: |
+          cmake -S client -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON \
+            -DCMAKE_TOOLCHAIN_FILE=$PWD/scripts/haiku-cross.cmake -DQT_HOST_PATH="$QT_HOST_PATH" \
+            -DCMAKE_PREFIX_PATH=/boot/system -DCMAKE_INSTALL_PREFIX=/boot/system
+      - name: Build
+        run: cmake --build build -j 4
+      - name: The library is a Haiku binary linked with Qt 6
+        run: |
+          file -L build/libExponentialClient.so
+          file -L build/libExponentialClient.so | grep -q 'ELF 64-bit' || { echo "::error::not a 64-bit ELF"; exit 1; }
+          x86_64-unknown-haiku-readelf -d build/libExponentialClient.so | grep NEEDED
+          x86_64-unknown-haiku-readelf -d build/libExponentialClient.so | grep -q 'libQt6Network' || { echo "::error::not linked with Qt 6"; exit 1; }
+
+  # The HaikuPorts recipe is valid shell and names this version.
+  recipe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recipe
+        run: |
+          version=$(cat VERSION)
+          recipe=haikuports/dev-libs/exponentialcms_client_qt/exponentialcms_client_qt-$version.recipe
+          test -f "$recipe" || { echo "::error::$recipe is missing"; exit 1; }
+          bash -n "$recipe"
+          for v in SUMMARY DESCRIPTION HOMEPAGE COPYRIGHT LICENSE REVISION SOURCE_URI CHECKSUM_SHA256 ARCHITECTURES PROVIDES REQUIRES BUILD_REQUIRES BUILD_PREREQUIRES; do
+            grep -q "^$v=" "$recipe" || { echo "::error::$recipe has no $v"; exit 1; }
+          done
+          echo "PASS $recipe"
