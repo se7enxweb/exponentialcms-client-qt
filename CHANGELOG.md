@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Fixed: `cmake --install` installs the headers: the generated install rule named `${HEADER_FILES}`, which OpenAPI
+  Generator's cpp-qt-client template never sets, so no header was installed. `scripts/generate.sh` sets it to the
+  generated headers after every generation; CI installs into a prefix and checks the headers and the CMake package.
 - Added: A HaikuPorts recipe (`haikuports/dev-libs/exponentialcms_client_qt/`) that builds 0.0.1 as a shared library
   against Qt 6 from HaikuPorts; CI cross-compiles the client for Haiku R1/beta5 x86_64 the same way.
 
