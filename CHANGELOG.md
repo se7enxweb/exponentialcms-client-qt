@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Added: A HaikuPorts recipe (`haikuports/dev-libs/exponentialcms_client_qt/`) that builds 0.0.1 as a shared library
+  against Qt 6 from HaikuPorts; CI cross-compiles the client for Haiku R1/beta5 x86_64 the same way.
+
 ## 0.0.1
 
 - Added: The C++/Qt client of the content REST API `/api/content/v1`, generated from the kernel's core contract
