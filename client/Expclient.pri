@@ -2,6 +2,10 @@ QT += network
 
 HEADERS += \
 # Models
+    $${PWD}/ExpAccessCapabilities.h \
+    $${PWD}/ExpAccessChecks.h \
+    $${PWD}/ExpAccessNode.h \
+    $${PWD}/ExpAccessResult.h \
     $${PWD}/ExpAuthor.h \
     $${PWD}/ExpBinaryFile.h \
     $${PWD}/ExpContent.h \
@@ -13,6 +17,46 @@ HEADERS += \
     $${PWD}/ExpContentReference.h \
     $${PWD}/ExpCountry.h \
     $${PWD}/ExpCurrencyPrice.h \
+    $${PWD}/ExpEditorialApprovalApprove_request.h \
+    $${PWD}/ExpEditorialApprovalComment_request.h \
+    $${PWD}/ExpEditorialApprovalReject_request.h \
+    $${PWD}/ExpEditorialCapabilities.h \
+    $${PWD}/ExpEditorialContentCreate_request.h \
+    $${PWD}/ExpEditorialContentResult.h \
+    $${PWD}/ExpEditorialDiff.h \
+    $${PWD}/ExpEditorialDiffField.h \
+    $${PWD}/ExpEditorialDraftsCreate_request.h \
+    $${PWD}/ExpEditorialEditing.h \
+    $${PWD}/ExpEditorialEditingItem.h \
+    $${PWD}/ExpEditorialField.h \
+    $${PWD}/ExpEditorialForm.h \
+    $${PWD}/ExpEditorialFormField.h \
+    $${PWD}/ExpEditorialFormField_account.h \
+    $${PWD}/ExpEditorialFormField_settings.h \
+    $${PWD}/ExpEditorialFormPage.h \
+    $${PWD}/ExpEditorialFormPage_blocks_inner.h \
+    $${PWD}/ExpEditorialForm_categories.h \
+    $${PWD}/ExpEditorialForm_categories_names_inner.h \
+    $${PWD}/ExpEditorialInbox.h \
+    $${PWD}/ExpEditorialInboxItem.h \
+    $${PWD}/ExpEditorialLocationAdd_request.h \
+    $${PWD}/ExpEditorialLocationMove_request.h \
+    $${PWD}/ExpEditorialLocationRemove_request.h \
+    $${PWD}/ExpEditorialLock.h \
+    $${PWD}/ExpEditorialLockAcquire_request.h \
+    $${PWD}/ExpEditorialLockForceRelease_request.h \
+    $${PWD}/ExpEditorialMyDraft.h \
+    $${PWD}/ExpEditorialMyDraftPage.h \
+    $${PWD}/ExpEditorialPreviewToken.h \
+    $${PWD}/ExpEditorialPreviewToken_request.h \
+    $${PWD}/ExpEditorialSchedule.h \
+    $${PWD}/ExpEditorialScheduleResult.h \
+    $${PWD}/ExpEditorialScheduleSet_request.h \
+    $${PWD}/ExpEditorialSchedule_publish.h \
+    $${PWD}/ExpEditorialSchedule_takeDown.h \
+    $${PWD}/ExpEditorialTranslationAdd_request.h \
+    $${PWD}/ExpEditorialVersion.h \
+    $${PWD}/ExpEditorialVersionPage.h \
     $${PWD}/ExpEnhancedLink.h \
     $${PWD}/ExpEnumValue.h \
     $${PWD}/ExpGeoLocation.h \
@@ -22,7 +66,24 @@ HEADERS += \
     $${PWD}/ExpLink.h \
     $${PWD}/ExpLocation.h \
     $${PWD}/ExpMatrix.h \
+    $${PWD}/ExpMediaAlias.h \
+    $${PWD}/ExpMediaAliases.h \
+    $${PWD}/ExpMediaCrop.h \
+    $${PWD}/ExpMediaExifEntry.h \
+    $${PWD}/ExpMediaFocalPoint.h \
+    $${PWD}/ExpMediaFocalPointResult.h \
+    $${PWD}/ExpMediaFocalPointSet_request.h \
+    $${PWD}/ExpMediaImage.h \
+    $${PWD}/ExpMediaMetadata.h \
+    $${PWD}/ExpMediaUpload.h \
+    $${PWD}/ExpMediaUploadCommit_request.h \
+    $${PWD}/ExpMediaUploadSign_request.h \
+    $${PWD}/ExpMediaUploadSigned.h \
+    $${PWD}/ExpMediaVariation.h \
     $${PWD}/ExpMetadata.h \
+    $${PWD}/ExpOperationProblem.h \
+    $${PWD}/ExpOperationProblem_errors_inner.h \
+    $${PWD}/ExpOperationProblem_errors_inner_oneOf.h \
     $${PWD}/ExpOption.h \
     $${PWD}/ExpOptionGroup.h \
     $${PWD}/ExpOptionList.h \
@@ -34,13 +95,17 @@ HEADERS += \
     $${PWD}/ExpRichText.h \
     $${PWD}/ExpRichTextLink.h \
     $${PWD}/ExpSelectionOption.h \
+    $${PWD}/ExpTag.h \
     $${PWD}/ExpVersion.h \
     $${PWD}/ExpVersion_graphql.h \
     $${PWD}/ExpVersion_openapi.h \
 # APIs
+    $${PWD}/ExpAccessApi.h \
     $${PWD}/ExpClassesApi.h \
     $${PWD}/ExpContentApi.h \
     $${PWD}/ExpContractApi.h \
+    $${PWD}/ExpEditorialApi.h \
+    $${PWD}/ExpMediaApi.h \
 # Others
     $${PWD}/ExpHelpers.h \
     $${PWD}/ExpHttpRequest.h \
@@ -53,6 +118,10 @@ HEADERS += \
 
 SOURCES += \
 # Models
+    $${PWD}/ExpAccessCapabilities.cpp \
+    $${PWD}/ExpAccessChecks.cpp \
+    $${PWD}/ExpAccessNode.cpp \
+    $${PWD}/ExpAccessResult.cpp \
     $${PWD}/ExpAuthor.cpp \
     $${PWD}/ExpBinaryFile.cpp \
     $${PWD}/ExpContent.cpp \
@@ -64,6 +133,46 @@ SOURCES += \
     $${PWD}/ExpContentReference.cpp \
     $${PWD}/ExpCountry.cpp \
     $${PWD}/ExpCurrencyPrice.cpp \
+    $${PWD}/ExpEditorialApprovalApprove_request.cpp \
+    $${PWD}/ExpEditorialApprovalComment_request.cpp \
+    $${PWD}/ExpEditorialApprovalReject_request.cpp \
+    $${PWD}/ExpEditorialCapabilities.cpp \
+    $${PWD}/ExpEditorialContentCreate_request.cpp \
+    $${PWD}/ExpEditorialContentResult.cpp \
+    $${PWD}/ExpEditorialDiff.cpp \
+    $${PWD}/ExpEditorialDiffField.cpp \
+    $${PWD}/ExpEditorialDraftsCreate_request.cpp \
+    $${PWD}/ExpEditorialEditing.cpp \
+    $${PWD}/ExpEditorialEditingItem.cpp \
+    $${PWD}/ExpEditorialField.cpp \
+    $${PWD}/ExpEditorialForm.cpp \
+    $${PWD}/ExpEditorialFormField.cpp \
+    $${PWD}/ExpEditorialFormField_account.cpp \
+    $${PWD}/ExpEditorialFormField_settings.cpp \
+    $${PWD}/ExpEditorialFormPage.cpp \
+    $${PWD}/ExpEditorialFormPage_blocks_inner.cpp \
+    $${PWD}/ExpEditorialForm_categories.cpp \
+    $${PWD}/ExpEditorialForm_categories_names_inner.cpp \
+    $${PWD}/ExpEditorialInbox.cpp \
+    $${PWD}/ExpEditorialInboxItem.cpp \
+    $${PWD}/ExpEditorialLocationAdd_request.cpp \
+    $${PWD}/ExpEditorialLocationMove_request.cpp \
+    $${PWD}/ExpEditorialLocationRemove_request.cpp \
+    $${PWD}/ExpEditorialLock.cpp \
+    $${PWD}/ExpEditorialLockAcquire_request.cpp \
+    $${PWD}/ExpEditorialLockForceRelease_request.cpp \
+    $${PWD}/ExpEditorialMyDraft.cpp \
+    $${PWD}/ExpEditorialMyDraftPage.cpp \
+    $${PWD}/ExpEditorialPreviewToken.cpp \
+    $${PWD}/ExpEditorialPreviewToken_request.cpp \
+    $${PWD}/ExpEditorialSchedule.cpp \
+    $${PWD}/ExpEditorialScheduleResult.cpp \
+    $${PWD}/ExpEditorialScheduleSet_request.cpp \
+    $${PWD}/ExpEditorialSchedule_publish.cpp \
+    $${PWD}/ExpEditorialSchedule_takeDown.cpp \
+    $${PWD}/ExpEditorialTranslationAdd_request.cpp \
+    $${PWD}/ExpEditorialVersion.cpp \
+    $${PWD}/ExpEditorialVersionPage.cpp \
     $${PWD}/ExpEnhancedLink.cpp \
     $${PWD}/ExpEnumValue.cpp \
     $${PWD}/ExpGeoLocation.cpp \
@@ -73,7 +182,24 @@ SOURCES += \
     $${PWD}/ExpLink.cpp \
     $${PWD}/ExpLocation.cpp \
     $${PWD}/ExpMatrix.cpp \
+    $${PWD}/ExpMediaAlias.cpp \
+    $${PWD}/ExpMediaAliases.cpp \
+    $${PWD}/ExpMediaCrop.cpp \
+    $${PWD}/ExpMediaExifEntry.cpp \
+    $${PWD}/ExpMediaFocalPoint.cpp \
+    $${PWD}/ExpMediaFocalPointResult.cpp \
+    $${PWD}/ExpMediaFocalPointSet_request.cpp \
+    $${PWD}/ExpMediaImage.cpp \
+    $${PWD}/ExpMediaMetadata.cpp \
+    $${PWD}/ExpMediaUpload.cpp \
+    $${PWD}/ExpMediaUploadCommit_request.cpp \
+    $${PWD}/ExpMediaUploadSign_request.cpp \
+    $${PWD}/ExpMediaUploadSigned.cpp \
+    $${PWD}/ExpMediaVariation.cpp \
     $${PWD}/ExpMetadata.cpp \
+    $${PWD}/ExpOperationProblem.cpp \
+    $${PWD}/ExpOperationProblem_errors_inner.cpp \
+    $${PWD}/ExpOperationProblem_errors_inner_oneOf.cpp \
     $${PWD}/ExpOption.cpp \
     $${PWD}/ExpOptionGroup.cpp \
     $${PWD}/ExpOptionList.cpp \
@@ -85,13 +211,17 @@ SOURCES += \
     $${PWD}/ExpRichText.cpp \
     $${PWD}/ExpRichTextLink.cpp \
     $${PWD}/ExpSelectionOption.cpp \
+    $${PWD}/ExpTag.cpp \
     $${PWD}/ExpVersion.cpp \
     $${PWD}/ExpVersion_graphql.cpp \
     $${PWD}/ExpVersion_openapi.cpp \
 # APIs
+    $${PWD}/ExpAccessApi.cpp \
     $${PWD}/ExpClassesApi.cpp \
     $${PWD}/ExpContentApi.cpp \
     $${PWD}/ExpContractApi.cpp \
+    $${PWD}/ExpEditorialApi.cpp \
+    $${PWD}/ExpMediaApi.cpp \
 # Others
     $${PWD}/ExpHelpers.cpp \
     $${PWD}/ExpHttpRequest.cpp \
