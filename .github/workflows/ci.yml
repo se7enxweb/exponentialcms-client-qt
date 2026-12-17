@@ -38,6 +38,12 @@ jobs:
           if [ "${{ matrix.qt }}" = qt6 ]; then sudo apt-get install -y -q qt6-base-dev cmake g++; else sudo apt-get install -y -q qtbase5-dev cmake g++; fi
       - run: cmake -S client -B build -DCMAKE_BUILD_TYPE=Release
       - run: cmake --build build -j 4
+      - name: The install puts the headers and the CMake package in place
+        run: |
+          cmake --install build --prefix "$RUNNER_TEMP/prefix"
+          test -f "$RUNNER_TEMP/prefix/include/ExponentialClient/ExpContent.h"
+          test -f "$RUNNER_TEMP/prefix/include/ExponentialClient/ExpContentApi.h" || ls "$RUNNER_TEMP/prefix/include/ExponentialClient" | head
+          ls "$RUNNER_TEMP"/prefix/lib*/cmake/ExponentialClient/ExponentialClientConfig.cmake
 
   # The client cross-compiled for Haiku R1/beta5 x86_64 against Qt 6 from HaikuPorts, as the HaikuPorts recipe in
   # haikuports/ builds it (a shared library). Haiku's cross-compiler image is the toolchain; the HaikuPorts Qt packages
