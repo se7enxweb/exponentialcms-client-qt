@@ -11,6 +11,10 @@ include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
 
 add_library(${PROJECT_NAME}
+  ExpAccessCapabilities.h
+  ExpAccessChecks.h
+  ExpAccessNode.h
+  ExpAccessResult.h
   ExpAuthor.h
   ExpBinaryFile.h
   ExpContent.h
@@ -22,6 +26,46 @@ add_library(${PROJECT_NAME}
   ExpContentReference.h
   ExpCountry.h
   ExpCurrencyPrice.h
+  ExpEditorialApprovalApprove_request.h
+  ExpEditorialApprovalComment_request.h
+  ExpEditorialApprovalReject_request.h
+  ExpEditorialCapabilities.h
+  ExpEditorialContentCreate_request.h
+  ExpEditorialContentResult.h
+  ExpEditorialDiff.h
+  ExpEditorialDiffField.h
+  ExpEditorialDraftsCreate_request.h
+  ExpEditorialEditing.h
+  ExpEditorialEditingItem.h
+  ExpEditorialField.h
+  ExpEditorialForm.h
+  ExpEditorialFormField.h
+  ExpEditorialFormField_account.h
+  ExpEditorialFormField_settings.h
+  ExpEditorialFormPage.h
+  ExpEditorialFormPage_blocks_inner.h
+  ExpEditorialForm_categories.h
+  ExpEditorialForm_categories_names_inner.h
+  ExpEditorialInbox.h
+  ExpEditorialInboxItem.h
+  ExpEditorialLocationAdd_request.h
+  ExpEditorialLocationMove_request.h
+  ExpEditorialLocationRemove_request.h
+  ExpEditorialLock.h
+  ExpEditorialLockAcquire_request.h
+  ExpEditorialLockForceRelease_request.h
+  ExpEditorialMyDraft.h
+  ExpEditorialMyDraftPage.h
+  ExpEditorialPreviewToken.h
+  ExpEditorialPreviewToken_request.h
+  ExpEditorialSchedule.h
+  ExpEditorialScheduleResult.h
+  ExpEditorialScheduleSet_request.h
+  ExpEditorialSchedule_publish.h
+  ExpEditorialSchedule_takeDown.h
+  ExpEditorialTranslationAdd_request.h
+  ExpEditorialVersion.h
+  ExpEditorialVersionPage.h
   ExpEnhancedLink.h
   ExpEnumValue.h
   ExpGeoLocation.h
@@ -31,7 +75,24 @@ add_library(${PROJECT_NAME}
   ExpLink.h
   ExpLocation.h
   ExpMatrix.h
+  ExpMediaAlias.h
+  ExpMediaAliases.h
+  ExpMediaCrop.h
+  ExpMediaExifEntry.h
+  ExpMediaFocalPoint.h
+  ExpMediaFocalPointResult.h
+  ExpMediaFocalPointSet_request.h
+  ExpMediaImage.h
+  ExpMediaMetadata.h
+  ExpMediaUpload.h
+  ExpMediaUploadCommit_request.h
+  ExpMediaUploadSign_request.h
+  ExpMediaUploadSigned.h
+  ExpMediaVariation.h
   ExpMetadata.h
+  ExpOperationProblem.h
+  ExpOperationProblem_errors_inner.h
+  ExpOperationProblem_errors_inner_oneOf.h
   ExpOption.h
   ExpOptionGroup.h
   ExpOptionList.h
@@ -43,12 +104,16 @@ add_library(${PROJECT_NAME}
   ExpRichText.h
   ExpRichTextLink.h
   ExpSelectionOption.h
+  ExpTag.h
   ExpVersion.h
   ExpVersion_graphql.h
   ExpVersion_openapi.h
+  ExpAccessApi.h
   ExpClassesApi.h
   ExpContentApi.h
   ExpContractApi.h
+  ExpEditorialApi.h
+  ExpMediaApi.h
   ExpHelpers.h
   ExpHttpRequest.h
   ExpObject.h
@@ -57,6 +122,10 @@ add_library(${PROJECT_NAME}
   ExpServerConfiguration.h
   ExpServerVariable.h
   ExpOauth.h
+  ExpAccessCapabilities.cpp
+  ExpAccessChecks.cpp
+  ExpAccessNode.cpp
+  ExpAccessResult.cpp
   ExpAuthor.cpp
   ExpBinaryFile.cpp
   ExpContent.cpp
@@ -68,6 +137,46 @@ add_library(${PROJECT_NAME}
   ExpContentReference.cpp
   ExpCountry.cpp
   ExpCurrencyPrice.cpp
+  ExpEditorialApprovalApprove_request.cpp
+  ExpEditorialApprovalComment_request.cpp
+  ExpEditorialApprovalReject_request.cpp
+  ExpEditorialCapabilities.cpp
+  ExpEditorialContentCreate_request.cpp
+  ExpEditorialContentResult.cpp
+  ExpEditorialDiff.cpp
+  ExpEditorialDiffField.cpp
+  ExpEditorialDraftsCreate_request.cpp
+  ExpEditorialEditing.cpp
+  ExpEditorialEditingItem.cpp
+  ExpEditorialField.cpp
+  ExpEditorialForm.cpp
+  ExpEditorialFormField.cpp
+  ExpEditorialFormField_account.cpp
+  ExpEditorialFormField_settings.cpp
+  ExpEditorialFormPage.cpp
+  ExpEditorialFormPage_blocks_inner.cpp
+  ExpEditorialForm_categories.cpp
+  ExpEditorialForm_categories_names_inner.cpp
+  ExpEditorialInbox.cpp
+  ExpEditorialInboxItem.cpp
+  ExpEditorialLocationAdd_request.cpp
+  ExpEditorialLocationMove_request.cpp
+  ExpEditorialLocationRemove_request.cpp
+  ExpEditorialLock.cpp
+  ExpEditorialLockAcquire_request.cpp
+  ExpEditorialLockForceRelease_request.cpp
+  ExpEditorialMyDraft.cpp
+  ExpEditorialMyDraftPage.cpp
+  ExpEditorialPreviewToken.cpp
+  ExpEditorialPreviewToken_request.cpp
+  ExpEditorialSchedule.cpp
+  ExpEditorialScheduleResult.cpp
+  ExpEditorialScheduleSet_request.cpp
+  ExpEditorialSchedule_publish.cpp
+  ExpEditorialSchedule_takeDown.cpp
+  ExpEditorialTranslationAdd_request.cpp
+  ExpEditorialVersion.cpp
+  ExpEditorialVersionPage.cpp
   ExpEnhancedLink.cpp
   ExpEnumValue.cpp
   ExpGeoLocation.cpp
@@ -77,7 +186,24 @@ add_library(${PROJECT_NAME}
   ExpLink.cpp
   ExpLocation.cpp
   ExpMatrix.cpp
+  ExpMediaAlias.cpp
+  ExpMediaAliases.cpp
+  ExpMediaCrop.cpp
+  ExpMediaExifEntry.cpp
+  ExpMediaFocalPoint.cpp
+  ExpMediaFocalPointResult.cpp
+  ExpMediaFocalPointSet_request.cpp
+  ExpMediaImage.cpp
+  ExpMediaMetadata.cpp
+  ExpMediaUpload.cpp
+  ExpMediaUploadCommit_request.cpp
+  ExpMediaUploadSign_request.cpp
+  ExpMediaUploadSigned.cpp
+  ExpMediaVariation.cpp
   ExpMetadata.cpp
+  ExpOperationProblem.cpp
+  ExpOperationProblem_errors_inner.cpp
+  ExpOperationProblem_errors_inner_oneOf.cpp
   ExpOption.cpp
   ExpOptionGroup.cpp
   ExpOptionList.cpp
@@ -89,12 +215,16 @@ add_library(${PROJECT_NAME}
   ExpRichText.cpp
   ExpRichTextLink.cpp
   ExpSelectionOption.cpp
+  ExpTag.cpp
   ExpVersion.cpp
   ExpVersion_graphql.cpp
   ExpVersion_openapi.cpp
+  ExpAccessApi.cpp
   ExpClassesApi.cpp
   ExpContentApi.cpp
   ExpContractApi.cpp
+  ExpEditorialApi.cpp
+  ExpMediaApi.cpp
   ExpHelpers.cpp
   ExpHttpRequest.cpp
   ExpHttpFileElement.cpp
