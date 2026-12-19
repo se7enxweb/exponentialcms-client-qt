@@ -26,6 +26,8 @@ HEADERS += \
     $${PWD}/ExpEditorialDiff.h \
     $${PWD}/ExpEditorialDiffField.h \
     $${PWD}/ExpEditorialDraftsCreate_request.h \
+    $${PWD}/ExpEditorialDraftsPublish_request.h \
+    $${PWD}/ExpEditorialDraftsUpdate_request.h \
     $${PWD}/ExpEditorialEditing.h \
     $${PWD}/ExpEditorialEditingItem.h \
     $${PWD}/ExpEditorialField.h \
@@ -142,6 +144,8 @@ SOURCES += \
     $${PWD}/ExpEditorialDiff.cpp \
     $${PWD}/ExpEditorialDiffField.cpp \
     $${PWD}/ExpEditorialDraftsCreate_request.cpp \
+    $${PWD}/ExpEditorialDraftsPublish_request.cpp \
+    $${PWD}/ExpEditorialDraftsUpdate_request.cpp \
     $${PWD}/ExpEditorialEditing.cpp \
     $${PWD}/ExpEditorialEditingItem.cpp \
     $${PWD}/ExpEditorialField.cpp \
