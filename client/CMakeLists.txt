@@ -35,6 +35,8 @@ add_library(${PROJECT_NAME}
   ExpEditorialDiff.h
   ExpEditorialDiffField.h
   ExpEditorialDraftsCreate_request.h
+  ExpEditorialDraftsPublish_request.h
+  ExpEditorialDraftsUpdate_request.h
   ExpEditorialEditing.h
   ExpEditorialEditingItem.h
   ExpEditorialField.h
@@ -146,6 +148,8 @@ add_library(${PROJECT_NAME}
   ExpEditorialDiff.cpp
   ExpEditorialDiffField.cpp
   ExpEditorialDraftsCreate_request.cpp
+  ExpEditorialDraftsPublish_request.cpp
+  ExpEditorialDraftsUpdate_request.cpp
   ExpEditorialEditing.cpp
   ExpEditorialEditingItem.cpp
   ExpEditorialField.cpp
