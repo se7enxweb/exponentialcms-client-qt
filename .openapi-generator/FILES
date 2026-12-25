@@ -58,6 +58,10 @@ client/ExpEditorialDiffField.cpp
 client/ExpEditorialDiffField.h
 client/ExpEditorialDraftsCreate_request.cpp
 client/ExpEditorialDraftsCreate_request.h
+client/ExpEditorialDraftsPublish_request.cpp
+client/ExpEditorialDraftsPublish_request.h
+client/ExpEditorialDraftsUpdate_request.cpp
+client/ExpEditorialDraftsUpdate_request.h
 client/ExpEditorialEditing.cpp
 client/ExpEditorialEditing.h
 client/ExpEditorialEditingItem.cpp
