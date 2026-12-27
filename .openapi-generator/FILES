@@ -208,6 +208,10 @@ client/ExpRating.cpp
 client/ExpRating.h
 client/ExpRichText.cpp
 client/ExpRichText.h
+client/ExpRichTextCustomTag.cpp
+client/ExpRichTextCustomTag.h
+client/ExpRichTextCustomTagAttribute.cpp
+client/ExpRichTextCustomTagAttribute.h
 client/ExpRichTextLink.cpp
 client/ExpRichTextLink.h
 client/ExpSelectionOption.cpp

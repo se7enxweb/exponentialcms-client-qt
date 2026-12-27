@@ -95,6 +95,8 @@ HEADERS += \
     $${PWD}/ExpRange.h \
     $${PWD}/ExpRating.h \
     $${PWD}/ExpRichText.h \
+    $${PWD}/ExpRichTextCustomTag.h \
+    $${PWD}/ExpRichTextCustomTagAttribute.h \
     $${PWD}/ExpRichTextLink.h \
     $${PWD}/ExpSelectionOption.h \
     $${PWD}/ExpTag.h \
@@ -213,6 +215,8 @@ SOURCES += \
     $${PWD}/ExpRange.cpp \
     $${PWD}/ExpRating.cpp \
     $${PWD}/ExpRichText.cpp \
+    $${PWD}/ExpRichTextCustomTag.cpp \
+    $${PWD}/ExpRichTextCustomTagAttribute.cpp \
     $${PWD}/ExpRichTextLink.cpp \
     $${PWD}/ExpSelectionOption.cpp \
     $${PWD}/ExpTag.cpp \

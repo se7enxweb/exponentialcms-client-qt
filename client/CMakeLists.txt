@@ -104,6 +104,8 @@ add_library(${PROJECT_NAME}
   ExpRange.h
   ExpRating.h
   ExpRichText.h
+  ExpRichTextCustomTag.h
+  ExpRichTextCustomTagAttribute.h
   ExpRichTextLink.h
   ExpSelectionOption.h
   ExpTag.h
@@ -217,6 +219,8 @@ add_library(${PROJECT_NAME}
   ExpRange.cpp
   ExpRating.cpp
   ExpRichText.cpp
+  ExpRichTextCustomTag.cpp
+  ExpRichTextCustomTagAttribute.cpp
   ExpRichTextLink.cpp
   ExpSelectionOption.cpp
   ExpTag.cpp
